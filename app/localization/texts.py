@@ -1,0 +1,101 @@
+LANGS = ("uz", "ru")
+
+TEXTS = {
+ "uz": dict(
+  choose_lang="Tilni tanlang / Выберите язык:",
+  need_start="Iltimos, /start buyrug'ini yuboring. / Пожалуйста, отправьте /start.",
+  welcome="👋 Xush kelibsiz, {name}!\n\nSmartStudent — talabalar uchun mustaqil ish (DOCX/PDF) va slayd (PPTX/PDF) tayyorlovchi bot.\n\n🎁 Sizga {free} ta bepul fayl berildi (ikkala xizmat uchun umumiy).",
+  menu_hint="Asosiy menyu. Kerakli bo'limni tanlang:",
+  lang_changed="✅ Til o'zgartirildi.",
+  btn_essay="📝 Mustaqil ish yaratish", btn_slides="📊 Slayd yaratish", btn_works="📁 Mening ishlarim",
+  btn_profile="👤 Profilim", btn_premium="💎 Premium va narxlar", btn_help="🆘 Yordam va aloqa",
+  btn_cancel="❌ Bekor qilish", btn_skip="⏭ O'tkazib yuborish",
+  cancelled="Bekor qilindi.",
+  bad_text="❗ Matn noto'g'ri yoki juda uzun (2–200 belgi). Qayta kiriting:",
+  ask_subject="📚 Fan nomini kiriting:", ask_topic="📝 Mustaqil ish mavzusini kiriting:",
+  ask_pages="📄 Sahifalar sonini kiriting ({lo}–{hi}):", bad_pages="❗ {lo} dan {hi} gacha butun son kiriting.",
+  ask_university="🏫 Universitet yoki ta'lim muassasasi (ixtiyoriy):",
+  ask_student="👤 Talabaning ism-familiyasi (ixtiyoriy):", ask_group="👥 Guruh raqami (ixtiyoriy):",
+  ask_s_topic="📊 Taqdimot mavzusini kiriting:", ask_s_count="🔢 Slaydlar sonini kiriting (1–30). Tugmani tanlash ham mumkin:", ask_s_design="🎨 Dizayn turini tanlang:",
+  design_minimal="Minimal", design_tech="Texnologik", design_classic="Klassik", design_creative="Kreativ",
+  service_essay="Mustaqil ish", service_slides="Slayd",
+  free_order="🎁 Buyurtma {oid} qabul qilindi (bepul).",
+  generating="⏳ Fayllar tayyorlanmoqda, biroz kuting...",
+  done="✅ Tayyor! Buyurtma {oid}.\n🎁 Bepul imkoniyat qoldig'i: {left}/{limit}",
+  demo_note="\n⚠️ DEMO REJIM: mazmun haqiqiy AI tomonidan yaratilmagan, namunaviy matn.",
+  failed="❌ Fayl yaratishda xatolik yuz berdi. Bepul limitingiz sarflanmadi. Keyinroq qayta urinib ko'ring.",
+  failed_paid="❌ Fayl yaratishda xatolik yuz berdi. To'lovingiz saqlangan — «Mening ishlarim» bo'limidan qayta urinib ko'rishingiz mumkin.",
+  pay_required="💳 Bepul limit tugadi.\n\nBuyurtma: {oid}\nXizmat: {service}\nSumma: {amount} so'm\nTo'lov havolasi: {url}",
+  pay_test_note="\n\n🧪 TEST rejimi: haqiqiy pul olinmaydi. Quyidagi tugma provider callbackini taqlid qiladi.",
+  pay_btn_test="🧪 Test to'lovni tasdiqlash", pay_btn="💳 To'lash", retry_btn="🔄 Qayta urinish",
+  pay_unavailable="⏳ Bepul buyurtma limitingiz tugadi.\n\n💳 Pullik mustaqil ish va taqdimot tayyorlash xizmati tez kunda ishga tushadi.\n\n🎁 Agar sizda faol promokod bo'lsa, uni kiritib foydalanishni davom ettirishingiz mumkin.",
+  pay_ok="✅ To'lov tasdiqlandi. Fayllar tayyorlanmoqda...",
+  pay_rejected="❌ To'lov tasdiqlanmadi ({reason}).", pay_already="ℹ️ Bu to'lov allaqachon hisobga olingan.",
+  order_not_found="Buyurtma topilmadi.",
+  works_title="📁 So'nggi buyurtmalaringiz (bosib oching):", works_empty="Hali buyurtmalaringiz yo'q.",
+  files_missing="Fayllar serverda topilmadi.", failed_free_info="Bu buyurtma xato bilan tugagan, bepul limit sarflanmagan. Yangi buyurtma bering.",
+  st_awaiting_payment="💳 to'lov kutilmoqda", st_queued="⏳ navbatda", st_generating="⏳ tayyorlanmoqda", st_done="✅ tayyor", st_failed="❌ xato",
+  profile="👤 Profil\n\nIsm: {name}\nTelegram ID: {tid}\nUsername: {uname}\nRo'yxatdan o'tgan: {date}\nTil: {lang_name}\n🎁 Bepul imkoniyat: {used}/{limit} ishlatilgan, {left} ta qoldi\n📦 Buyurtmalar: {orders}\n💳 To'lovlar: {pcount} ta, jami {psum} so'm",
+  change_lang="🌐 Tilni o'zgartirish",
+  premium="💎 Narxlar\n\n📝 Mustaqil ish: 1–10 bet — 3 000, 11–20 — 4 000, 21–30 — 5 000 so'm\n📊 Slayd: 1–10 ta — 3 500, 11–20 — 4 500, 21–30 — 5 500 so'm\n\n🎁 Har bir yangi foydalanuvchiga {limit} ta bepul fayl (ikkala xizmat uchun umumiy). Faqat muvaffaqiyatli yaratilgan fayl hisoblanadi.\nObuna yo'q: har bir buyurtma alohida to'lanadi.\n\nSizda bepul imkoniyat qoldi: {left}",
+  help="🆘 Yordam\n\n1. «Mustaqil ish yaratish» yoki «Slayd yaratish» ni tanlang.\n2. Savollarga javob bering.\n3. Tayyor fayllarni oling.\n\nSavol yoki muammo bo'lsa, murojaat yuboring:",
+  help_btn="✉️ Murojaat yuborish", ask_support="✉️ Murojaatingizni yozing:", support_sent="✅ Murojaatingiz yuborildi. Tez orada javob beramiz.",
+  support_from_admin="📩 Admin javobi:\n\n{text}",
+  error_generic="⚠️ Kutilmagan xatolik yuz berdi. Keyinroq qayta urinib ko'ring.",
+ ),
+ "ru": dict(
+  choose_lang="Tilni tanlang / Выберите язык:",
+  need_start="Iltimos, /start buyrug'ini yuboring. / Пожалуйста, отправьте /start.",
+  welcome="👋 Добро пожаловать, {name}!\n\nSmartStudent — бот для создания самостоятельных работ (DOCX/PDF) и презентаций (PPTX/PDF) для студентов.\n\n🎁 Вам доступно {free} бесплатных файла (общий лимит на обе услуги).",
+  menu_hint="Главное меню. Выберите раздел:",
+  lang_changed="✅ Язык изменён.",
+  btn_essay="📝 Создать самостоятельную работу", btn_slides="📊 Создать презентацию", btn_works="📁 Мои работы",
+  btn_profile="👤 Мой профиль", btn_premium="💎 Премиум и цены", btn_help="🆘 Помощь и связь",
+  btn_cancel="❌ Отмена", btn_skip="⏭ Пропустить",
+  cancelled="Отменено.",
+  bad_text="❗ Текст некорректен или слишком длинный (2–200 символов). Введите заново:",
+  ask_subject="📚 Введите название дисциплины:", ask_topic="📝 Введите тему самостоятельной работы:",
+  ask_pages="📄 Введите количество страниц ({lo}–{hi}):", bad_pages="❗ Введите целое число от {lo} до {hi}.",
+  ask_university="🏫 Университет или учебное заведение (необязательно):",
+  ask_student="👤 Фамилия и имя студента (необязательно):", ask_group="👥 Номер группы (необязательно):",
+  ask_s_topic="📊 Введите тему презентации:", ask_s_count="🔢 Введите количество слайдов (1–30) или выберите кнопку:", ask_s_design="🎨 Выберите стиль оформления:",
+  design_minimal="Минимал", design_tech="Технологичный", design_classic="Классика", design_creative="Креатив",
+  service_essay="Самостоятельная работа", service_slides="Презентация",
+  free_order="🎁 Заказ {oid} принят (бесплатно).",
+  generating="⏳ Файлы готовятся, подождите...",
+  done="✅ Готово! Заказ {oid}.\n🎁 Остаток бесплатных файлов: {left}/{limit}",
+  demo_note="\n⚠️ ДЕМО-РЕЖИМ: содержание создано не настоящим ИИ, это образец текста.",
+  failed="❌ Ошибка при создании файлов. Бесплатный лимит не потрачен. Попробуйте позже.",
+  failed_paid="❌ Ошибка при создании файлов. Ваша оплата сохранена — попробуйте снова в разделе «Мои работы».",
+  pay_required="💳 Бесплатный лимит исчерпан.\n\nЗаказ: {oid}\nУслуга: {service}\nСумма: {amount} сум\nСсылка на оплату: {url}",
+  pay_test_note="\n\n🧪 ТЕСТ-режим: реальные деньги не списываются. Кнопка ниже имитирует callback провайдера.",
+  pay_btn_test="🧪 Подтвердить тест-оплату", pay_btn="💳 Оплатить", retry_btn="🔄 Повторить",
+  pay_unavailable="⏳ Лимит бесплатных заказов исчерпан.\n\n💳 Платное создание самостоятельных работ и презентаций скоро станет доступно.\n\n🎁 Если у вас есть активный промокод, введите его, чтобы продолжить пользоваться ботом.",
+  pay_ok="✅ Оплата подтверждена. Файлы готовятся...",
+  pay_rejected="❌ Оплата не подтверждена ({reason}).", pay_already="ℹ️ Этот платёж уже учтён.",
+  order_not_found="Заказ не найден.",
+  works_title="📁 Ваши последние заказы (нажмите, чтобы открыть):", works_empty="Заказов пока нет.",
+  files_missing="Файлы на сервере не найдены.", failed_free_info="Заказ завершился ошибкой, бесплатный лимит не потрачен. Создайте новый заказ.",
+  st_awaiting_payment="💳 ожидает оплаты", st_queued="⏳ в очереди", st_generating="⏳ готовится", st_done="✅ готово", st_failed="❌ ошибка",
+  profile="👤 Профиль\n\nИмя: {name}\nTelegram ID: {tid}\nUsername: {uname}\nДата регистрации: {date}\nЯзык: {lang_name}\n🎁 Бесплатные: использовано {used}/{limit}, осталось {left}\n📦 Заказы: {orders}\n💳 Платежи: {pcount}, всего {psum} сум",
+  change_lang="🌐 Сменить язык",
+  premium="💎 Цены\n\n📝 Самостоятельная работа: 1–10 стр. — 3 000, 11–20 — 4 000, 21–30 — 5 000 сум\n📊 Презентация: 1–10 слайдов — 3 500, 11–20 — 4 500, 21–30 — 5 500 сум\n\n🎁 Каждому новому пользователю {limit} бесплатных файла (общий лимит). Учитываются только успешно созданные файлы.\nПодписки нет: каждый заказ оплачивается отдельно.\n\nОсталось бесплатных: {left}",
+  help="🆘 Помощь\n\n1. Выберите «Создать самостоятельную работу» или «Создать презентацию».\n2. Ответьте на вопросы.\n3. Получите готовые файлы.\n\nЕсли есть вопрос или проблема, отправьте обращение:",
+  help_btn="✉️ Отправить обращение", ask_support="✉️ Напишите ваше обращение:", support_sent="✅ Обращение отправлено. Скоро ответим.",
+  support_from_admin="📩 Ответ администратора:\n\n{text}",
+  error_generic="⚠️ Произошла непредвиденная ошибка. Попробуйте позже.",
+ ),
+}
+
+
+def t(lang: str, key: str, **kw) -> str:
+    s = TEXTS.get(lang, TEXTS["uz"])[key]
+    return s.format(**kw) if kw else s
+
+
+def texts(key: str) -> set[str]:
+    return {TEXTS[lang][key] for lang in LANGS}
+
+
+MENU_KEYS = ("btn_essay", "btn_slides", "btn_works", "btn_profile", "btn_premium", "btn_help", "btn_cancel")
+MENU_TEXTS = set().union(*(texts(k) for k in MENU_KEYS))

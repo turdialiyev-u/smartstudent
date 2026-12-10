@@ -1,0 +1,59 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+generated/*
+!generated/.gitkeep
+.pytest_cache/
+*.db
+*.sqlite3
+
+.env.test
+generated_test/
+
+# Maxfiy konfiguratsiyalar
+.env.*
+!.env.example
+
+# PyCharm
+.idea/
+
+# Zaxira fayllar
+*.bak
+*.backup
+backups/
+narx_backup_*/
+test_patch_backup_*/
+
+# Mahalliy test va yordamchi fayllar
+generated_test/
+
+# Eski kod nusxalari
+*.before_*
+*.bak*
+*.broken
+
+# Vaqtinchalik tuzatish skriptlari
+fix_*.py
+update_*.py
+remove_*.py
+apply_*_patch.py
+
+# Mahalliy yordamchi va sinov skriptlari
+test_*.py
+run_test.py
+create_test_card.py
+add_logo.py
+
+# Mahalliy qaydlar
+narx_kodlari.txt
+smartstudent_payment_review.txt
+
+/*.zip
+/backup_ownerchat/
+/generation_review/
+/ownerchat_review/
+!/tests/**/test_*.py
+
+*.broadcast_backup
+*.backup_*
